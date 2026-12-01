@@ -19,9 +19,9 @@
 // Version now tracks the EJAM release this EJScreen deployment is based on
 // (EJAM v3.YYYY.P, where YYYY is the ACS end-year vintage), so the header,
 // report labels, and print footer all reflect the same release line.
-var versionText = "Version 4.2024.0"; //version text label for title etc.
-var versionNumber = "4.2024.0"; //numeric version used in code
-var versionDetailed = "4.2024.0.01"; //detailed version number for dev records, not exposed in app
+var versionText = "Version 4.2024.1"; //version text label for title etc.
+var versionNumber = "4.2024.1"; //numeric version used in code
+var versionDetailed = "4.2024.1.01"; //detailed version number for dev records, not exposed in app
 
 
 //fire google tag manager
