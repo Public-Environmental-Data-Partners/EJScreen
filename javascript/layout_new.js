@@ -3922,7 +3922,7 @@ function toggleContent(imgobj, divid) {
 	}
 }
 
-// Height of the v4.2024.0 release banner (issue #107); 0 if it is absent or hidden.
+// Height of the v4.2024.1 release banner (issue #107); 0 if it is absent or hidden.
 function getVersionBannerHeight(){
 	var banner = document.getElementById("versionBanner");
 	return (banner && banner.offsetParent !== null) ? banner.offsetHeight : 0;
