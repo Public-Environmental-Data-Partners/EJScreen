@@ -203,6 +203,98 @@
             margin-top: 1px; /* Slight alignment tweak */
         }
 
+        /* Mobile Banner Styles */
+        .pedp-alert-mobile {
+            position: relative;
+            z-index: 5;
+            background: #E7F6F8;
+            border-left: 4px solid #5DC0D1;
+            color: #1B1B1B;
+            font-family: "Public Sans", "Source Sans Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 0;
+            max-height: 150px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            margin-top: 50px;
+        }
+
+        .pedp-alert-mobile.collapsed {
+            max-height: 48px;
+            padding: 0;
+        }
+
+        .pedp-alert-mobile.expanded {
+            max-height: 150px;
+            padding: 12px;
+        }
+
+        .pedp-alert-mobile__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 8px 12px;
+            user-select: none;
+            min-height: 48px;
+            background: #E7F6F8;
+        }
+
+        .pedp-alert-mobile.collapsed .pedp-alert-mobile__content {
+            display: none;
+        }
+
+        .pedp-alert-mobile__toggle-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .pedp-alert-mobile__toggle-icon svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .pedp-alert-mobile.collapsed .pedp-alert-mobile__toggle-icon svg {
+            transform: rotate(-90deg);
+        }
+
+        .pedp-alert-mobile.expanded .pedp-alert-mobile__toggle-icon svg {
+            transform: rotate(0deg);
+        }
+
+        .pedp-alert-mobile__content {
+            padding: 8px 12px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .pedp-alert-mobile__content h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pedp-alert-mobile__content p {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+        }
+
+        .pedp-alert-mobile__content a {
+            color: #0071BC;
+            text-decoration: underline;
+        }
+
+        .pedp-alert-mobile__content a:hover,
+        .pedp-alert-mobile__content a:focus {
+            color: #004A99;
+            text-decoration: none;
+        }
+
     </style>
     <!-- Google Tag Manager -->
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-L8ZB" height="0" width="0"
@@ -274,10 +366,9 @@
         <div id="tabContainer" class="tab-content">
             <div id="2dTab" class="tab-pane fade in active" role="tabpanel">
                 <div id="mapViewDiv">
-                    <div id="epalogo">
-                        <!-- simple version title, use when we have no banner to show -->
-                        <!-- <h5>EJScreen v4.2024.1</h5> -->
-                        <!-- Version Banner - use when we have updates that really need user attention-->
+<                    <div id="epalogo">
+                        <p><strong>EJScreen <span id="banner-mobile-title-version">v4.2024.1</span></strong></p>
+                        <!-- Banner Announcement-->
                         <section id="versionBannerMobile" class="pedp-alert-mobile expanded" aria-label="Site version announcement">
                             <div class="pedp-alert-mobile__header" onclick="toggleMobileBanner()">
                                 <div style="display: flex; align-items: center; flex: 1;">
@@ -301,7 +392,7 @@
                         </section>
 
                     </div>
-                    <div id="layerswitch" title="toggle layer on/off" style="display: none;">
+>                    <div id="layerswitch" title="toggle layer on/off" style="display: none;">
                         <label class="switch">
                             <input type="checkbox" id="myonoffswitch" checked>
                             <span class="slider round"></span>
@@ -528,6 +619,32 @@
     <script type="text/javascript" src="../javascript/config.js"></script>
     <script type="text/javascript" src="../javascript/tagmanager.js"></script>
     <script>
+        // Initialize mobile banner with version and frozen URL from config.js
+        document.addEventListener('DOMContentLoaded', function() {
+            var bannerVersionMobile = document.getElementById('banner-version-mobile');
+            if (bannerVersionMobile && typeof versionNumber !== 'undefined') {
+                bannerVersionMobile.textContent = 'v' + versionNumber;
+            }
+            
+            var bannerVersionTitle = document.getElementById('banner-mobile-title-version');
+            if (bannerVersionTitle && typeof versionNumber !== 'undefined') {
+                bannerVersionTitle.textContent = 'v' + versionNumber;
+            }
+            var bannerFrozenUrlMobile = document.getElementById('banner-frozen-url-mobile');
+            if (bannerFrozenUrlMobile && typeof frozenUrl !== 'undefined') {
+                bannerFrozenUrlMobile.href = frozenUrl;
+            }
+        });
+
+        // Toggle mobile banner collapse/expand
+        function toggleMobileBanner() {
+            var banner = document.getElementById('versionBannerMobile');
+            if (banner) {
+                banner.classList.toggle('collapsed');
+                banner.classList.toggle('expanded');
+            }
+        }
+
         var app;
         //var ejIdentifyJSON = {};
         //start id obj - var is in config with empty obj, idfldname is used to show values in popup
