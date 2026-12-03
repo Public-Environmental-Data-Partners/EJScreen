@@ -275,7 +275,31 @@
             <div id="2dTab" class="tab-pane fade in active" role="tabpanel">
                 <div id="mapViewDiv">
                     <div id="epalogo">
-                        <h5>EJScreen v4.2024.1</h5>
+                        <!-- simple version title, use when we have no banner to show -->
+                        <!-- <h5>EJScreen v4.2024.1</h5> -->
+                        <!-- Version Banner - use when we have updates that really need user attention-->
+                        <section id="versionBannerMobile" class="pedp-alert-mobile expanded" aria-label="Site version announcement">
+                            <div class="pedp-alert-mobile__header" onclick="toggleMobileBanner()">
+                                <div style="display: flex; align-items: center; flex: 1;">
+                                    <div class="pedp-alert-mobile__toggle-icon">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong>EJScreen Data Notice</strong> — New Release in January 2027
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pedp-alert-mobile__content">
+                                <p>
+                                    This version (<span id="banner-version-mobile">v4.2024.1</span>) includes updated demographic and some environmental data. 
+                                    To view the previous version removed by EPA in February 2025, visit the 
+                                    <a id="banner-frozen-url-mobile" href="https://pedp-ejscreen-archive.azurewebsites.net/" target="_blank" rel="noopener">archive (v3.2022.3)</a>.
+                                </p>
+                            </div>
+                        </section>
+
                     </div>
                     <div id="layerswitch" title="toggle layer on/off" style="display: none;">
                         <label class="switch">
