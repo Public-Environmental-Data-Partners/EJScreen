@@ -2,9 +2,12 @@
 
   [![Code of Conduct](https://img.shields.io/badge/%E2%9D%A4-code%20of%20conduct-blue.svg?style=flat)](https://github.com/edgi-govdata-archiving/overview/blob/main/CONDUCT.md)
 
-EJScreen is the environmental justice screening and mapping tool that utilizes standard and nationally consistent data to highlight places that may have higher environmental burdens and vulnerable populations.
+EJScreen is an environmental justice screening and mapping tool that utilizes standard and nationally consistent data to highlight places that may have higher environmental burdens and vulnerable populations. 
 
-This is an unofficial copy of EJScreen, hosted by the [Public Environmental Data Partners](https://screening-tools.com/). Some links and text may incorrectly suggest that this site is affiliated with the US Government. We've published an initial reconstruction - you can identify the EJScreen data and index percentiles for a given block group right now. Check back soon as we put more time and resources toward the functionality of EJScreen you might be used to. Thanks for your patience and support.
+EJScreen, which was originally developed by the U.S. EPA, is now hosted and maintained by the [Public Environmental Data Partners](https://screening-tools.com/) (PEDP). PEDP reconstructed EJScreen after it was removed by the EPA in February 2025. PEDP's archive of our code containing that reconstructed version and the data as of that time, v3.2022.3, is archived and available [here](https://pedp-ejscreen-archive.azurewebsites.net/index.html).
+
+PEDP is now in the process of updating both the functionality of EJScreen and its sister products EJAM and EJAM-API. The current version of EJScreen, including updated demographic and some environmental indicators, is available [here](https://pedp-ejscreen.azurewebsites.net/index.html). Some links and text may incorrectly suggest that the site is affilliated with the US Government. It is not and we would appreciate issues like that being reported to us [here](https://github.com/Public-Environmental-Data-Partners/EJScreen/issues).
+
 
 ## Multisite selection and EJAM deep links
 
