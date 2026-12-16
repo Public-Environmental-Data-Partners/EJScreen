@@ -200,32 +200,31 @@ require([
 		"</td>";
 	titlestr =
 		titlestr + "<td valign='middle' align='right'><span id='homelinks'>";
-	// titlestr = titlestr + "<button type='button'  data-toggle='modal' data-target='#myModal'>Toggle Sidebar</button>";
-	/*titlestr =
-		titlestr +
-		"<a href='" +
-		homeappurl +
-		"' alt='Go to EJScreen home page' title='Go to EJScreen home page'>EJScreen Website</a>";
-	*/
+
 	titlestr = titlestr + '<a href="https://forms.gle/THDYe5R4Aeh5iV6X7" target="_blank" class="feedback-button">  Share data feedback  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> | '
 	titlestr =
 		titlestr +
-		"<a href='mobile/index.html' alt='Go to EJScreen mobile page' title='Go to EJScreen mobile page'>Mobile</a> | "; 
-	// Report a bug here?
+		" <a href='" +
+		roadmapurl + "' title='Go to the product roadmap' target='_blank'>Roadmap</a> | "; 
+	titlestr =
+		titlestr +
+		"<a href='mobile/index.html' title='Switch to EJScreen mobile view'>Mobile</a> | "; 
 	titlestr =
 		titlestr +
 		"<a href='" +
 		glossaryurl +
-		"' alt='Go to EJScreen glossary page' title='Go to EJScreen glossary page' target='_blank'>Glossary</a>";
+		"' title='Go to EJScreen glossary page' target='_blank'>Glossary</a>";
 	titlestr =
 		titlestr +
 		" | <a href='" +
 		helpfileurl +
-		"' alt='Go to help page' title='Go to help page' target='_blank'>Help</a>&emsp;";
+		"' title='Go to help page' target='_blank'>Help</a>&emsp;";
 	titlestr = titlestr + "</td></tr></table>";
 	
 
 	document.getElementById("webmapTitle").innerHTML = titlestr;
+
+	layoutBelowHeader(); // accommodate banner
 
 var doTerritoryMessage = true;
 	//show territory message on start
@@ -434,6 +433,9 @@ var doSplashScreen = true;
                 if (visible == false) {
                     view.graphics.removeAll();
                 }
+                else {
+                    console.log("[MAIN_APP_POPUP] Popup opened with feature:", view.popup.selectedFeature?.attributes);
+                }
                 //console.log("popup visible: ", visible);
             });
 
@@ -450,8 +452,8 @@ var doSplashScreen = true;
 			addEraseBtn();
 			addPrint();
 			addMeasure();
-			addDemogWidget();
-		    addThresholdWidget();
+			//addDemogWidget();
+		    //addThresholdWidget();
 			//addBookmarks();
 			addSessions();
 			//addBasemapGallery(); //use toggle now vs Basemap gallery on button
@@ -1415,6 +1417,13 @@ var doSplashScreen = true;
 						var outfields = Object.keys(dynamicJSON[ltype].headerfields);
 						outfields.push(lyr.renderField)
 						query.outFields = outfields;
+						
+						// DEBUG: Log outFields for comparison with mobile app
+						console.log("[MAIN_APP_QUERY] Layer Type (demog_more):", ltype);
+						console.log("[MAIN_APP_QUERY] Query URL:", qurl);
+						console.log("[MAIN_APP_QUERY] outFields count:", outfields.length);
+						console.log("[MAIN_APP_QUERY] outFields:", outfields.join(","));
+						
 						var queryreq = queryTask.execute(query);
 						deferlist.push(queryreq);
 						layerSaveArray.push(ltype);
@@ -1517,6 +1526,13 @@ var doSplashScreen = true;
 									query.geometry = evt.mapPoint;
 
 									query.outFields = outfields;
+									
+									// DEBUG: Log outFields for comparison with mobile app
+									console.log("[MAIN_APP_QUERY] Layer Type:", ltype);
+									console.log("[MAIN_APP_QUERY] Query URL:", qurl);
+									console.log("[MAIN_APP_QUERY] outFields count:", outfields.length);
+									console.log("[MAIN_APP_QUERY] outFields:", outfields.join(","));
+									
 									//var dirty = (new Date()).getTime();
 									//query.where = "1=1 AND " + dirty + "=" + dirty;
 									/* if (ltype == "ejscreen") {
@@ -3906,19 +3922,43 @@ function toggleContent(imgobj, divid) {
 	}
 }
 
-//toggle territor message and adjust map frame height as needed.
+// Height of the v4.2024.1 release banner (issue #107); 0 if it is absent or hidden.
+function getVersionBannerHeight(){
+	var banner = document.getElementById("versionBanner");
+	return (banner && banner.offsetParent !== null) ? banner.offsetHeight : 0;
+}
+
+// The map (#viewDiv) and side panel (#legendPan1) are absolutely positioned
+// with hard-coded tops, so push both down by the banner's height.
+function layoutBelowHeader(){
+	var bannerHeight = getVersionBannerHeight();
+	var subTitle = document.getElementById("webmapSubTitle");
+	var subTitleShown = subTitle && subTitle.style.display !== "none";
+
+	document.getElementById("viewDiv").style.top = ((subTitleShown ? 51 : 38) + bannerHeight) + "px";
+
+	var sidePanel = document.getElementById("legendPan1");
+	if (sidePanel) {
+		sidePanel.style.top = (53 + bannerHeight) + "px";
+	}
+}
+
+// The banner text can wrap on narrow windows, which changes its height.
+window.addEventListener("resize", layoutBelowHeader);
+
 function showTerritoryMessage(divId,mapDivId){
 	document.getElementById(divId).style.display = "block";
-	document.getElementById(mapDivId).style.top = "51px";	
-
+	layoutBelowHeader();
 }
 
 function hideTerritoryMessage(divId,mapDivId){
 	document.getElementById(divId).style.display = "none";
-	document.getElementById(mapDivId).style.top = "38px";
+	layoutBelowHeader();
 	localStorage.setItem("doTerritoryMessage",false);
 
 }
+
+
 function showSplashScreen(){
 	document.getElementById('splash-screen').style.display = "block";	
 }

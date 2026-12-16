@@ -2,64 +2,26 @@
 /********************************************************************************************************
  
  Name:        EJScreenTool
- Purpose:     This files defines the version of EJScreen, initializes the global variables used throughout
+ Purpose:     This file defines the version of EJScreen, initializes the global variables used throughout
               the application such as Urls and the JSON objects used for the graphic user interface. 
  
- Author:      SAIC, EPA OMS Contractor until 2025-01. PEDP in 2025-2026.
+ Current Maintainers: Public Environmental Data Partners
+ EPA Authors:   SAIC, EPA OMS Contractor
 
  Created:     01/19/2024
- Updated:     01/22/2024, then 09/29/2026
+ PEDP Updates:  2025 and beyond
  
 **********************************************************************************************************/ 
 
 
-//There are constants used from config.js file too
+// NB: There are constants used from the default.js file too
 
-// ===========================================================================
-// EJSCREEN VERSION -- THIS IS THE ONE PLACE TO UPDATE IT.
-//
-// Change only `versionNumber` below. Everything else is derived from it:
-//   - page title and its "?" hover text     (javascript/defaults.js)
-//   - old report footers                         (EJscreen_SOE.aspx, EJscreen_SOE_report.aspx,
-//                                             EJscreen_report.aspx, mobile/EJscreen_mobile.aspx)
-//   - API-based footers                     (handled by EJAM-API via EJAM repo and R package)
-//   - printed map footer                     (mapdijit/Print.js)
-//   - maintenance page                       (index_maintenance.html)
-//
-// The version tracks the EJAM release this deployment is based on, numbered
-// MAJOR.ACSENDYEAR.PATCH: 3.2022.3 uses ACS 2018-2022 data, 4.2024.0 uses ACS 2020-2024.
-// ===========================================================================
-var versionNumber = "3.2022.3";
-
-var versionText = "Version " + versionNumber; // label for title, reports and print footer
-var versionDetailed = versionNumber + ".01";  // dev records only, not shown in the app
-var versionACS = (function (v) {              // ACS 5-year span implied by the version, e.g. "2018-2022"
-  var endYear = parseInt(String(v).split(".")[1], 10);
-  return (isNaN(endYear) || endYear < 2000) ? "" : (endYear - 4) + "-" + endYear;
-})(versionNumber);
-
-//version history
-//2.2.Beta0 - 6/21/23 - updated mobile map and added version detail to config
-//2.2.0 - 6/26/23 - first release
-//2.2.1 - 6/28/23 - fix for 0 pop on report, API changes. Updated EJ entry.html widget
-//2.2.2 - 6/29/23 - fix entry.html and entry2.html. Update demog report and web.config for acs 2021.
-//2.2.3 - 7/11/23 -added and updated IRA data. Fixed issue of showing same data on multiple demog widget popups.
-//2.2.4 - 7/13/23 - added fixes for IRA transparency, report by city error, missing metadata links for IRA layers, IRA layers in sidebyside map. Deployed new ejscreenapi page that returns json data vs html. Removed end slash from homeappurl for home page link.
-//2.2.5 - 7/13/23-2 - updated config and code to show IRA Data as 1 service vs 3 layers and not show J40 by default. Update new ejscreenapi1 that uses new report data and sends back json vs html.
-//2.2.6 - 7/15/23 - added fix for IRA metadata links and updates to API2 pages
-//2.2.7 - 7/24/23 - updated digest report and added json and pjson options to api format dropdowns
-//2.2.8 - 7/27/23 - removed TRI from local hosted list in TOC, updated config for latest nces schools for side by side mapper, fixed Ozone hover text on TOC, added TSCA back to regulated facs,added NH .gov site to whitelist, GET call is validated for url length in API pages
-//2.2.9 - 8/17/23 - updated TSCA label in EF Facilities
-//2.2.10 - 8/18/23 - updated TSCA label for capitalization and updated field description
-//2.2.11 - 12/14/23 - updated link for Subsidized Housing to correct index
-
-//8.5.24 - updated to 2.3.01
-//9.29.26 - 3.2022.3; the version is now set in one place (versionNumber, above)
-
-//2.3.02 - 6/29/26 - EJAM API/app URLs set here (window.EJAM_API_BASE / window.EJAM_APP_URL); used by multisite tools, the Multisite Tool link, and the single-site report.
-
-//end version history
-
+// Version now tracks the EJAM release this EJScreen deployment is based on
+// (EJAM v3.YYYY.P, where YYYY is the ACS end-year vintage), so the header,
+// report labels, and print footer all reflect the same release line.
+var versionText = "Version 4.2024.1"; //version text label for title etc.
+var versionNumber = "4.2024.1"; //numeric version used in code
+var versionDetailed = "4.2024.1.01"; //detailed version number for dev records, not exposed in app
 
 //fire google tag manager
 var enableGoogleTagManager = true;
@@ -68,35 +30,42 @@ var enableGoogleTagManager = true;
 // require(["https://js.arcgis.com/4.20/esri/config"], function (esriConfig) { 
 require(["esri/config"], function (esriConfig) { 
 //Timeout in milliseconds for all esriRequests. Used for call to EJ services for reports.
-esriConfig.request.timeout = 120000; //2 minutes
+	esriConfig.request.timeout = 120000; //2 minutes
 });
 
+var localRESTurl = "https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/";
+var ejscreenservice = localRESTurl + "EJSCREEN_4_2024_BG_with_AS_CNMI_GU_VI_US_gdb/FeatureServer/";
+var ejscreenservice_state = localRESTurl + "EJSCREEN_4_2024_BG_with_AS_CNMI_GU_VI_STATE_gdb/FeatureServer/";
 
-var localRESTurl = "https://services2.arcgis.com/w4yiQqB14ZaAGzJq/arcgis/rest/services/";
-//var localRESTurl = "https://ejscreen.epa.gov/arcgis/rest/services/";
+
 var prodRESTurl = "https://geopub.epa.gov/arcgis/rest/services/";
-
-//https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/EJScreen/FeatureServer // EDN test
-//main ej service for ej report section
-var ejscreenservice = localRESTurl + "EJScreen_US_Percentiles_Block_Group_gdb_V_2.32_(Parent)_view/FeatureServer/";
+/*
 //ej extra service for extra indicators in ej report section
 var ejscreenextraservice = localRESTurl + "ejscreen/ejscreen_extra/MapServer";
 //ej demog for demog section of ej report
 var ejscreendemogservice = localRESTurl + "ejscreen/ejquery/MapServer";
-
-var ejscreenservice_state =  localRESTurl + "EJScreenStatePercentilesBlockGroup/FeatureServer/";
 var ejscreenApiPageUrl =
 	localRESTurl + "ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer/exts/EJCensusReports/GetEJScreen";
+*/
+
 
 // --- EJAM integration endpoints (single source of truth) -------------------
 // Used by multisite.js (Multisite Report + "Send to EJAM" handoff), the
 // "Multisite Tool" link in index.html, and the single-site report in
 // mapdijit/EJinfoWindow.js. Set these per deployment; the inline defaults in
 // those files are just fallbacks if these globals are ever unset.
-window.EJAM_API_BASE = "https://api.ejanalysis.com"; // EJAM REST API base (no trailing /report); Cloudflare proxy of the Cloud Run API -- report responses can be edge-cached (repeat reports in ms) and CORS is handled at the edge
-window.EJAM_APP_URL  = "https://ejam.publicenvirodata.org/";              // live EJAM web app
+window.EJAM_API_BASE = "https://api-archive.ejanalysis.com"; // EJAM REST API base (no trailing /report); Cloudflare proxy of the Cloud Run API -- report responses can be edge-cached (repeat reports in ms) and CORS is handled at the edge
+window.EJAM_APP_URL  = "https://ejamdev.ejanalysis.com/";              // live EJAM web app
 
+// We need a stable URL to use for the frozen version.
+// As I understand it, right now, pre-hard-release of v.2024.0, this
+// points to the new version. But post release and ?forever after?
+// it will point to the frozen version.
+// Value is per Eric's suggestion, see:
+// https://github.com/Public-Environmental-Data-Partners/EJScreen/issues/95#issuecomment-6883870620
+var frozenUrl = "https://ejscreen-archive.ejanalysis.com/"
 
+/*
 var ejscreenservice4SOE = ejscreenservice;
 //to do: needed still?
 var ejscreenservice4SOE_SUPP = localRESTurl + "ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer";
@@ -110,20 +79,19 @@ var ejcitySOEurl = ejscreenservice4SOE + "/exts/EJCensusReports/GetEJScreen";
 var ejscreenSOEurl_SUPP = ejscreenservice4SOE_SUPP + "/exts/EJScreen_EJReports/GetEJScreen";
 //to do: needed still?
 var ejcitySOEurl_SUPP = ejscreenservice4SOE_SUPP + "/exts/EJScreen_EJReports/GetEJScreenByCity";
+*/
 
 
 //lookup table with ej and supplemental labels
-//to do: needed still?
-var lookuptable_supp_url="https://geopub.epa.gov/arcgis/rest/services/ejscreen/ejlookupfull_2020/MapServer/1";
-
-var localGeometryService = localRESTurl + "Utilities/Geometry/GeometryServer";
+//var lookuptable_supp_url="https://geopub.epa.gov/arcgis/rest/services/ejscreen/ejlookupfull_2020/MapServer/1";
 //var localPrintService = localRESTurl + "Utilities/PrintingTools/GPServer/Export Web Map Task";
 //var localPrintService = "https://utility.arcgisonline.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export Web Map Task";
 //var localPrintService = "https://map23.epa.gov/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export Web Map Task";
 //var localPrintService = "https://epamap36.epa.gov/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export Web Map Task";
+var localGeometryService = localRESTurl + "Utilities/Geometry/GeometryServer";
 var localPrintService = "https://geopub.epa.gov/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export Web Map Task";
 
-
+/*
 //used by report digest
 var ejscreenindexurl = localRESTurl + "ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer/33/query";
 var ejscreenstateurl = localRESTurl + "ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer/35/query";
@@ -131,15 +99,28 @@ var ejscreenusaurl = localRESTurl + "ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/
 
 var ejscreenenvindexnationalurl = localRESTurl+"ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer/33";
 var ejscreenenvindexstateurl = localRESTurl+"ejscreen/ejscreen_v2024_with_as_cnmi_gu_vi/MapServer/34";
+*/
 
-
-var helpfileurl = "https://web.archive.org/web/20250000000000*/https://ejscreen.epa.gov/mapper/help/ejscreen_help.pdf";
-var glossaryurlEJIndexes = "https://web.archive.org/web/20250121194855/https://www.epa.gov/ejscreen/ej-index-descriptions";
-var glossaryurlSuppIndexes = "https://web.archive.org/web/20241202134502/https://www.epa.gov/ejscreen/supplemental-index-descriptions";
+// EJAM has a system for ensuring that github.io/EJAM/articles links always
+// direct to whatever it considers the "latest" release content. Which is 
+// the current published version until the next version is published.
+// This makes it difficult to test docs before release
+// But there's an alternate URL path that does work before release.
+// We want to be able to use it as we test.
+var USE_DEV_SHIM = true;  // *** IMPORTANT: this boolean must be false for release
+var dev_shim = "";
+if (USE_DEV_SHIM) {
+	var dev_shim = "dev/";
+}
+var metaroot = `https://public-environmental-data-partners.github.io/EJAM/${dev_shim}articles/ejscreen-map-descriptions`; 
+var helpfileurl = `https://public-environmental-data-partners.github.io/EJAM/${dev_shim}articles/ejscreen.html`;
+var glossaryurl =`https://public-environmental-data-partners.github.io/EJAM/${dev_shim}articles/ejscreen-map-descriptions.html`;
+var roadmapurl = `https://ejscreen.fider.io/?statuses=planned,started,completed`;
+var glossaryurlEJIndexes = `https://public-environmental-data-partners.github.io/EJAM/${dev_shim}articles/ej-index-descriptions`;
+var glossaryurlSuppIndexes =`https://public-environmental-data-partners.github.io/EJAM/${dev_shim}articles/supplemental-index-descriptions`;
 //var glossaryurl = "https://www.epa.gov/ejscreen/glossary-ejscreen-terms";
 //var glossaryurl = "https://ejscreen.epa.gov/ejscreen23/ejscreen-map-descriptions3.html";
-var glossaryurl ="https://web.archive.org/web/20250123161322/https://www.epa.gov/ejscreen/ejscreen-map-descriptions";
-// var homeappurl = "http://localhost:8000"; --SH--What is this used for?
+// var homeappurl = "http://localhost:8000"; --SH--What is this used for?  --AG--This is the URL for local testing but I don't know when it is used in code
 var v1appurl = "ejscreen_v1/index.html";
 var countybndurl =
 	"//geopub.epa.gov/arcgis/rest/services/EMEF/Boundaries/MapServer/5/query";
@@ -153,8 +134,8 @@ var geocoderurl =
 var lookuptableindex = 0
 var ejmapindex = 0; //index of main ej layer in service
 var ejmapindex_state = 0; //index of state ej layer in service
-var ejmapindexsupp = 0;
-var ejmapindexsupp_state = 0;
+var ejmapindexsupp = 0; 
+var ejmapindexsupp_state = 0; // maybe update to 1
 var bgIDfieldname = "ID";
 var recordlimit = 1000;
 var arealimit = 500; //set estimated area limit to 500 sq miles
@@ -182,7 +163,6 @@ var basemapGallery;
 
 var slrMouseOverTxt =
 	"Land at risk of permanent flooding when sea level rises. Over the next 30 years, scientists estimate a 1-3 foot rise along most of the U.S. coastline";
-var metaroot = "https://web.archive.org/web/20250121194843/https://www.epa.gov/ejscreen/ejscreen-map-descriptions";
 var metanchors = {
 	//note: ej index anchors are in different section of config below, 
     //additional demog anchors are in TOC.js
@@ -2355,13 +2335,149 @@ var typelookup = {
 
 var footerSkipAryConfig = ["T_PEOPCOLORPCT","T_OVER64PCT","T_UNDER5PCT","T_LESSHSPCT","T_LINGISOPCT","T_LOWINCPCT","T_DEMOGIDX_2","T_DEMOGIDX_5","T_UNEMPPCT","T_DISABILITYPCT"];
 
-
+// as of v4.2024.0 the number of key/value pairs in the footerfields was expanded to hold
+// all of the alias values that used to be stored in our geodatabases. If we ever figure out
+// a way to get the aliases back into those geodatabases using our new, open-source tool set
+// the values should be moved there and removed from here.
+// See https://github.com/Public-Environmental-Data-Partners/EJScreen/issues/91
 var dynamicJSON = {
 	ejscreen: {
 		description: "EJ Indexes",
 		headerfields: {},
-		footerfields: { "T_LOWINCPCT": "Low Income","T_PEOPCOLORPCT": "People of Color" },
-		usefooteralias: false,
+		footerfields: { "T_LOWINCPCT": "Low Income","T_PEOPCOLORPCT": "People of Color",
+			"OBJECTID": "Unique ID for block group in geodatabase", "Shape": "Coordinates defining the features",
+			"ID": "Census FIPS code for block group", "STATE_NAME": "Name of state",
+			"ST_ABBREV": "Two-letter abbreviation for state", "CNTY_NAME": "County Name",
+			"REGION": "US EPA region number", "ACSTOTPOP": "Total population",
+			"ACSIPOVBAS": "Population for whom poverty status is determined", "ACSEDUCBAS": "Population 25 years and over",
+			"ACSTOTHH": "Households (for limited English speaking)", "ACSTOTHU": "Housing units (for % built pre-1960)",
+			"ACSUNEMPBAS": "Unemployment base--persons in civilian labor force (unemployment rate)", "ACSDISABBAS": "Disability base--civilian non-institutionalized population",
+			"DEMOGIDX_2": "Demographic Index ", "DEMOGIDX_5": "Supplemental Demographic Index",
+			"PEOPCOLOR": "People of color", "PEOPCOLORPCT": "% people of color",
+			"LOWINCOME": "Low income", "LOWINCPCT": "% low income",
+			"UNEMPLOYED": "Unemployed in civilian labor force", "UNEMPPCT": "% unemployed",
+			"DISABILITY": "Persons with disabilities", "DISABILITYPCT": "% persons with disabilities",
+			"LINGISO": "Limited English speaking households", "LINGISOPCT": "% Limited English speaking households",
+			"LESSHS": "Less than high school education", "LESSHSPCT": "% less than high school education",
+			"UNDER5": "Under age 5", "UNDER5PCT": "% under age 5",
+			"OVER64": "Over age 64", "OVER64PCT": "% over age 64",
+			"LIFEEXPPCT": "% low life expectancy", "PM25": "Particulate Matter 2.5",
+			"OZONE": "Ozone", "DSLPM": "Diesel particulate matter",
+			"RSEI_AIR": "Toxic Releases to Air", "PTRAF": "Traffic proximity",
+			"PRE1960": "Housing units built before 1960", "PRE1960PCT": "Lead Paint",
+			"PNPL": "Superfund proximity", "PRMP": "RMP facility proximity",
+			"PTSDF": "Hazardous waste proximity", "UST": "Underground storage tanks",
+			"PWDIS": "Wastewater discharge", "NO2": "Nitrogen Dioxide (NO2)",
+			"DWATER": "Drinking Water Non-Compliance", "D2_PM25": "Particulate Matter 2.5 EJ Index",
+			"D5_PM25": "Particulate Matter 2.5 Supplemental Index", "D2_OZONE": "Ozone EJ Index",
+			"D5_OZONE": "Ozone Supplemental Index", "D2_DSLPM": "Diesel particulate matter EJ Index",
+			"D5_DSLPM": "Diesel particulate matter Supplemental Index", "D2_RSEI_AIR": "Toxic Releases to Air EJ Index",
+			"D5_RSEI_AIR": "Toxic Releases to Air Supplemental Index", "D2_PTRAF": "Traffic proximity EJ Index",
+			"D5_PTRAF": "Traffic proximity Supplemental Index", "D2_LDPNT": "Lead paint EJ Index",
+			"D5_LDPNT": "Lead paint Supplemental Index", "D2_PNPL": "Superfund Proximity EJ Index",
+			"D5_PNPL": "Superfund Proximity Supplemental Index", "D2_PRMP": "RMP Facility Proximity EJ Index",
+			"D5_PRMP": "RMP Facility Proximity Supplemental Index", "D2_PTSDF": "Hazardous waste proximity EJ Index",
+			"D5_PTSDF": "Hazardous waste proximity Supplemental Index", "D2_UST": "Underground storage tanks EJ Index",
+			"D5_UST": "Underground storage tanks Supplemental Index", "D2_PWDIS": "Wastewater discharge EJ Index",
+			"D5_PWDIS": "Wastewater discharge Supplemental Index", "D2_NO2": "Nitrogen Dioxide (NO2) EJ Index",
+			"D5_NO2": "Nitrogen Dioxide (NO2) Supplemental Index", "D2_DWATER": "Drinking Water Non-Compliance EJ Index",
+			"D5_DWATER": "Drinking Water Non-Compliance Supplemental Index", "P_DEMOGIDX_2": "Percentile for Demographic Index",
+			"P_DEMOGIDX_5": "Percentile for Supplemental Demographic Index", "P_PEOPCOLORPCT": "Percentile for % people of color",
+			"P_LOWINCPCT": "Percentile for % low income", "P_UNEMPPCT": "Percentile for % unemployed",
+			"P_DISABILITYPCT": "Percentile for % persons with disabilities", "P_LINGISOPCT": "Percentile for % limited English speaking",
+			"P_LESSHSPCT": "Percentile for % less than high school education", "P_UNDER5PCT": "Percentile for % under age 5",
+			"P_OVER64PCT": "Percentile for % over age 64", "P_LIFEEXPPCT": "Percentile for Low Life Expectancy",
+			"P_PM25": "Percentile for Particulate Matter 2.5", "P_OZONE": "Percentile for Ozone",
+			"P_DSLPM": "Percentile for  Diesel particulate matter", "P_RSEI_AIR": "Percentile for Toxic Releases to Air",
+			"P_PTRAF": "Percentile for Traffic proximity", "P_LDPNT": "Percentile for Lead paint",
+			"P_PNPL": "Percentile for Superfund proximity", "P_PRMP": "Percentile for RMP facility proximity",
+			"P_PTSDF": "Percentile for Hazardous waste proximity", "P_UST": "Percentile for Underground storage tanks",
+			"P_PWDIS": "Percentile for Wastewater discharge", "P_NO2": "Percentile for Nitrogen Dioxide (NO2)",
+			"P_DWATER": "Percentile for Drinking Water Non-Compliance", "P_D2_PM25": "Percentile for Particulate Matter 2.5 EJ Index",
+			"P_D5_PM25": "Percentile for Particulate Matter 2.5 Supplemental Index", "P_D2_OZONE": "Percentile for Ozone EJ Index",
+			"P_D5_OZONE": "Percentile for Ozone Supplemental Index", "P_D2_DSLPM": "Percentile for Diesel particulate matter EJ Index",
+			"P_D5_DSLPM": "Percentile for Diesel particulate matter Supplemental Index", "P_D2_RSEI_AIR": "Percentile for Toxic Releases to Air EJ Index",
+			"P_D5_RSEI_AIR": "Percentile for Toxic Releases to Air Supplemental Index", "P_D2_PTRAF": "Percentile for Traffic proximity EJ Index",
+			"P_D5_PTRAF": "Percentile for Traffic proximity Supplemental Index", "P_D2_LDPNT": "Percentile for Lead paint EJ Index",
+			"P_D5_LDPNT": "Percentile for Lead paint Supplemental Index", "P_D2_PNPL": "Percentile for Superfund proximity EJ Index",
+			"P_D5_PNPL": "Percentile for Superfund proximity Supplemental Index", "P_D2_PRMP": "Percentile for RMP Facility Proximity EJ Index",
+			"P_D5_PRMP": "Percentile for RMP Facility Proximity Supplemental Index", "P_D2_PTSDF": "Percentile for Hazardous waste proximity EJ Index",
+			"P_D5_PTSDF": "Percentile for Hazardous waste proximity Supplemental Index", "P_D2_UST": "Percentile for Underground storage tanks EJ Index",
+			"P_D5_UST": "Percentile for Underground storage tanks Supplemental Index", "P_D2_PWDIS": "Percentile for Wastewater discharge EJ Index",
+			"P_D5_PWDIS": "Percentile for Wastewater discharge Supplemental Index", "P_D2_NO2": "Percentile for Nitrogen Dioxide (NO2) EJ Index",
+			"P_D5_NO2": "Percentile for Nitrogen Dioxide (NO2) Supplemental Index", "P_D2_DWATER": "Percentile for Drinking Water Non-Compliance EJ Index",
+			"P_D5_DWATER": "Percentile for Drinking Water Non-Compliance Supplemental Index", "B_DEMOGIDX_2": "Map color bin for Demographic Index",
+			"B_DEMOGIDX_5": "Map color bin for Supplemental Demographic Index", "B_PEOPCOLORPCT": "Map color bin for % people of color",
+			"B_LOWINCPCT": "Map color bin for % low income", "B_UNEMPPCT": "Map color bin for % unemployed",
+			"B_DISABILITYPCT": "Map color bin for % persons with disabilities", "B_LINGISOPCT": "Map color bin for % limited English speaking",
+			"B_LESSHSPCT": "Map color bin for % less than high school education", "B_UNDER5PCT": "Map color bin for % under age 5",
+			"B_OVER64PCT": "Map color bin for % over age 64", "B_LIFEEXPPCT": "Map color bin for Low Life Expectancy",
+			"B_PM25": "Map color bin for Particulate Matter 2.5", "B_OZONE": "Map color bin for Ozone",
+			"B_DSLPM": "Map color bin for  Diesel particulate matter", "B_RSEI_AIR": "Map color bin for Toxic Releases to Air",
+			"B_PTRAF": "Map color bin for Traffic proximity", "B_LDPNT": "Map color bin for Lead paint",
+			"B_PNPL": "Map color bin for Superfund proximity", "B_PRMP": "Map color bin for RMP facility proximity",
+			"B_PTSDF": "Map color bin for Hazardous waste proximity", "B_UST": "Map color bin for Underground storage tanks",
+			"B_PWDIS": "Map color bin for Wastewater discharge", "B_NO2": "Map color bin for Nitrogen Dioxide (NO2)",
+			"B_DWATER": "Map color bin for Drinking Water Non-Compliance", "B_D2_PM25": "Map color bin for Particulate Matter 2.5 EJ Index",
+			"B_D5_PM25": "Map color bin for Particulate Matter 2.5 Supplemental Index", "B_D2_OZONE": "Map color bin for Ozone EJ Index",
+			"B_D5_OZONE": "Map color bin for Ozone Supplemental Index", "B_D2_DSLPM": "Map color bin for  Diesel particulate matter EJ Index",
+			"B_D5_DSLPM": "Map color bin for  Diesel particulate matter Supplemental Index", "B_D2_RSEI_AIR": "Map color bin for Toxic Releases to Air EJ Index",
+			"B_D5_RSEI_AIR": "Map color bin for Toxic Releases to Air Supplemental Index", "B_D2_PTRAF": "Map color bin for Traffic proximity EJ Index",
+			"B_D5_PTRAF": "Map color bin for Traffic proximity Supplemental Index", "B_D2_LDPNT": "Map color bin for Lead paint EJ Index",
+			"B_D5_LDPNT": "Map color bin for Lead paint Supplemental Index", "B_D2_PNPL": "Map color bin for Superfund proximity EJ Index",
+			"B_D5_PNPL": "Map color bin for Superfund proximity Supplemental Index", "B_D2_PRMP": "Map color bin for RMP Facility Proximity EJ Index",
+			"B_D5_PRMP": "Map color bin for RMP Facility Proximity Supplemental Index", "B_D2_PTSDF": "Map color bin for Hazardous waste proximity EJ Index",
+			"B_D5_PTSDF": "Map color bin for Hazardous waste proximity Supplemental Index", "B_D2_UST": "Map color bin for Underground storage tanks EJ Index",
+			"B_D5_UST": "Map color bin for Underground storage tanks Supplemental Index", "B_D2_PWDIS": "Map color bin for Wastewater discharge EJ Index",
+			"B_D5_PWDIS": "Map color bin for Wastewater discharge Supplemental Index", "B_D2_NO2": "Map color bin for Nitrogen Dioxide (NO2) EJ Index",
+			"B_D5_NO2": "Map color bin for Nitrogen Dioxide (NO2) Supplemental Index", "B_D2_DWATER": "Map color bin for Drinking Water Non-Compliance EJ Index",
+			"B_D5_DWATER": "Map color bin for Drinking Water Non-Compliance Supplemental Index", "T_DEMOGIDX_2": "Map popup text for Demographic Index",
+			"T_DEMOGIDX_5": "Map popup text for Supplemental Demographic Index", "T_PEOPCOLORPCT": "Map popup text for % people of color",
+			"T_LOWINCPCT": "Map popup text for % low income", "T_UNEMPPCT": "Map popup text for % unemployed",
+			"T_DISABILITYPCT": "Map popup text for % persons with disabilities", "T_LINGISOPCT": "Map popup text for % limited English speaking",
+			"T_LESSHSPCT": "Map popup text for % less than high school education", "T_UNDER5PCT": "Map popup text for % under age 5",
+			"T_OVER64PCT": "Map popup text for % over age 64", "T_LIFEEXPPCT": "Map popup text for Low Life Expectancy",
+			"T_PM25": "Map popup text for Particulate Matter 2.5", "T_OZONE": "Map popup text for Ozone",
+			"T_DSLPM": "Map popup text for  Diesel particulate matter", "T_RSEI_AIR": "Map popup text for Toxic Releases to Air",
+			"T_PTRAF": "Map popup text for Traffic proximity", "T_LDPNT": "Map popup text for Lead paint",
+			"T_PNPL": "Map popup text for Superfund proximity", "T_PRMP": "Map popup text for RMP facility proximity",
+			"T_PTSDF": "Map popup text for Hazardous waste proximity", "T_UST": "Map popup text for Underground storage tanks",
+			"T_PWDIS": "Map popup text for Wastewater discharge", "T_NO2": "Map popup text for Nitrogen Dioxide (NO2)",
+			"T_DWATER": "Map popup text for Drinking Water Non-Compliance", "T_D2_PM25": "Map popup text for Particulate Matter 2.5 EJ Index",
+			"T_D5_PM25": "Map popup text for Particulate Matter 2.5 Supplemental Index", "T_D2_OZONE": "Map popup text for Ozone EJ Index",
+			"T_D5_OZONE": "Map popup text for Ozone Supplemental Index", "T_D2_DSLPM": "Map popup text for  Diesel particulate matter EJ Index",
+			"T_D5_DSLPM": "Map popup text for  Diesel particulate matter Supplemental Index", "T_D2_RSEI_AIR": "Map popup text for Toxic Releases to Air EJ Index",
+			"T_D5_RSEI_AIR": "Map popup text for Toxic Releases to Air Supplemental Index", "T_D2_PTRAF": "Map popup text for Traffic proximity EJ Index",
+			"T_D5_PTRAF": "Map popup text for Traffic proximity Supplemental Index", "T_D2_LDPNT": "Map popup text for Lead paint EJ Index",
+			"T_D5_LDPNT": "Map popup text for Lead paint Supplemental Index", "T_D2_PNPL": "Map popup text for Superfund proximity EJ Index",
+			"T_D5_PNPL": "Map popup text for Superfund proximity Supplemental Index", "T_D2_PRMP": "Map popup text for RMP Facility Proximity EJ Index",
+			"T_D5_PRMP": "Map popup text for RMP Facility Proximity Supplemental Index", "T_D2_PTSDF": "Map popup text for Hazardous waste proximity EJ Index",
+			"T_D5_PTSDF": "Map popup text for Hazardous waste proximity Supplemental Index", "T_D2_UST": "Map popup text for Underground storage tanks EJ Index",
+			"T_D5_UST": "Map popup text for Underground storage tanks Supplemental Index", "T_D2_PWDIS": "Map popup text for Wastewater discharge EJ Index",
+			"T_D5_PWDIS": "Map popup text for Wastewater discharge Supplemental Index", "T_D2_NO2": "Map popup text for Nitrogen Dioxide (NO2) EJ Index",
+			"T_D5_NO2": "Map popup text for Nitrogen Dioxide (NO2) Supplemental Index", "T_D2_DWATER": "Map popup text for Drinking Water Non-Compliance EJ Index",
+			"T_D5_DWATER": "Map popup text for Drinking Water Non-Compliance Supplemental Index", "AREALAND": "Land area in square meters",
+			"AREAWATER": "Water area in square meters", "NPL_CNT": "Number of Superfund facilities in the block group",
+			"TSDF_CNT": "Number of Hazardous waste facilities in the block group", 
+			// The following two key/value pairs came in from Eric's spreadsheet, not sure why key starts with EXCEED2
+			"EXCEED2_COUNT_80": "Number of EJ Indexes exceeding 80 percentile",
+			"EXCEED2_COUNT_80_SUP": "Number of Supplemental Indexes exceeding 80 percentile", 
+			// Adding the following two sets to quiet runtime warnings -- not sure if/when they are used
+			"EXCEED_COUNT_80": "Number of EJ Indexes exceeding 80 percentile",
+			"EXCEED_COUNT_80_SUP": "Number of Supplemental Indexes exceeding 80 percentile", 			
+			"EXCEED_COUNT_90": "Number of EJ Indexes exceeding 90 percentile",
+			"EXCEED_COUNT_90_SUP": "Number of Supplemental Indexes exceeding 90 percentile", 
+			// Changing these key values to be what the UI is looking for
+			// They don't match the naming pattern for other keys but the code wants what the code wants
+			"SHAPE__Length": "Shape length",
+			"SHAPE__Area": "Shape area", 
+			"DEMOGIDX_2ST": "State Demographic Index",
+			"DEMOGIDX_5ST": "State Supplemental Demographic Index",
+			// Quiet the last of the runtime console warnings. Pulled text from EJAM map_headernames.
+			// Text is likely to need to be adjusted when seen in context.
+			"SYMBOLOGY_EXCEED_COUNT_80": "EJSCREEN symbology category for exceedance count"
+		},
+		usefooteralias: true, // true to use from here rather than from the service; updated layers don't have aliases
 		titlefields: { "ID": "FIPS", "CNTY_NAME": "County", "ST_ABBREV": "State", "STATE_NAME":"State Name","ACSTOTPOP": "Population" }
 	},
 	ejscreen_supp: {
@@ -3399,15 +3515,15 @@ var dataobjSUPP = {
 //demog widget settings
 var demogJSON = {
 	ejdemog: {
-		title: "2018-2022 ACS",
-		tiptext: "2018-2022 ACS",
+		title: "2020-2024 ACS",
+		tiptext: "2020-2024 ACS",
 		dynamic: false,
 		type: "agsdemog",
-		"layerurl": "https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/EJScreen_Census/",//replace with my feature service link
+		"layerurl": "https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/EJScreen_Census/",// UPDATE
 		service: "",
 		lookupindex: 6,
 		description:
-			"2018-2022 ACS demographics are a set of variables derived based on a subset of 2018-2022 American Community Survey data.",
+			"2020-2024 ACS demographics are a set of variables derived based on a subset of 2020-2024 American Community Survey data.",
 		process: false,
 		transparency: "0.5",
 		identify: "yes",
@@ -3419,7 +3535,7 @@ var demogJSON = {
 				minlevel: 10,
 				maxlevel: 20,
 				layeridx: 1,
-				level: "2018-2022 ACS (Blockgroup)",
+				level: "2020-2024 ACS (Blockgroup)",
 				headerfields: {
 					STCNTRBG: "Blockgroup ID",
 					STUSAB: "State",
@@ -3430,7 +3546,7 @@ var demogJSON = {
 				minlevel: 8,
 				maxlevel: 10,
 				layeridx: 5,
-				level: "2018-2022 ACS (Tract)",
+				level: "2020-2024 ACS (Tract)",
 				headerfields: {
 					STCNTR: "Tract ID",
 					STUSAB: "State",
@@ -3441,7 +3557,7 @@ var demogJSON = {
 				minlevel: 4,
 				maxlevel: 8,
 				layeridx: 0,
-				level: "2018-2022 ACS (County)",
+				level: "2020-2024 ACS (County)",
 				headerfields: {
 					CNTYNAME: "County Name",
 					STUSAB: "State",
@@ -3453,7 +3569,7 @@ var demogJSON = {
 				minlevel: 0,
 				maxlevel: 4,
 				layeridx: 2,
-				level: "2018-2022 ACS (State)",
+				level: "2020-2024 ACS (State)",
 				headerfields: { STATE_NAME: "State", TOTALPOP: "Total Population" },
 			},
 		},
@@ -3770,8 +3886,8 @@ var toggledByButtons = [
 	"searchGeoPlatform",
 	"printButtonDiv",
 	"selectMultipleDiv",
-	"moreDemographicMaps",
-	"thresholdMaps",
+	//"moreDemographicMaps",
+	//"thresholdMaps",
 	"addShapeFile",
 	"addRemoteMaps",
 	"envJusticeMaps",

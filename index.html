@@ -8,8 +8,7 @@
   * 
   * Author: SAIC, EPA OMS Contractor
   * Creation Date: 01/22/2024
-  * Last Updated: 01/22/2024
- 
+  * PEDP updates: 2025 and beyond 
   **************************************************************************************************** */
 -->
 <!DOCTYPE html>
@@ -156,9 +155,37 @@ body, html {
     <script src="."></script>
     <script src="https://js.arcgis.com/4.20/"></script>
     <script type="text/javascript" src="javascript/config.js"></script>
+    <script type="text/javascript">
+        // Populate splash screen content from config.js variables
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate version number
+            var versionSpan = document.getElementById('splash-version-number');
+            if (versionSpan && typeof versionNumber !== 'undefined') {
+                versionSpan.textContent = 'v' + versionNumber;
+            }
+
+            // Populate release banner version 
+            var bannerVersion = document.getElementById('banner-version-number');
+            if (bannerVersion && typeof versionNumber !== 'undefined') {
+                bannerVersion.textContent = 'v' + versionNumber;
+            }
+
+            var bannerFrozenUrl = document.getElementById('banner-frozen-url');
+            if (bannerFrozenUrl && typeof frozenUrl !== 'undefined') {
+                bannerFrozenUrl.href = frozenUrl;
+            }
+
+            // Populate frozen archive URL
+            var frozenUrlLink = document.getElementById('splash-frozen-url');
+            if (frozenUrlLink && typeof frozenUrl !== 'undefined') {
+                frozenUrlLink.href = frozenUrl;
+            }
+        });
+    </script>
     <script type="text/javascript" src="javascript/defaults.js"></script>
     <script type="text/javascript" src="javascript/layout_new.js"></script>
     <script type="text/javascript" src="javascript/multisite.js"></script>
+    <script type="text/javascript" src="javascript/ejamapi_wake.js"></script>
     <script type="text/javascript" src="javascript/tagmanager.js"></script>
 
     <!-- <script language="javascript" type="text/javascript" src="mapdijit/javascript/jquery.min.js"></script> -->
@@ -418,33 +445,33 @@ a[title]:hover:after {
          <div>
            <h4 style="text-align: center;font-weight:bold">Welcome!</h4>
            <p>
-             <b>This is an unofficial copy of EJScreen</b>, hosted by the <a href="https://screening-tools.com/" target="_blank">
-                 Public Environmental Data Partners</a>. 
-                 Some links and text may incorrectly suggest that this site is affiliated with the US Government.
-                </p>
-           <p>EJScreen is the environmental justice screening and mapping tool that
-             utilizes standard and nationally consistent data to highlight places that may
-             have higher environmental burdens and vulnerable populations.
+             <b>EJScreen</b> is the environmental justice screening and mapping tool that utilizes standard and nationally consistent data to highlight places that may have higher environmental burdens and more vulnerable populations. EJScreen was originally published and hosted by the U.S. Environmental Protection Agency (EPA).
            </p>
-           <!-- <p>
-             Check out the newly added EJScreen 2.3 features and data <a rel="external" title="This link opens a new webpage." target="_blank" href="https://web.archive.org/web/20250124231616/https://www.epa.gov/ejscreen/ejscreen-change-log">here</a>!
-           </p> -->
            <p>
-             First-time users may find the 5-minute  <a rel="external" title="This link opens a new webpage." target="_blank" href="https://web.archive.org/web/20241008150339/https://www.youtube.com/watch?v=HZp3AWDJt5A">EJScreen in 5: A Quick Overview of EJScreen</a> video helpful as an 
-             introduction to the tool.
-             
+		     <!-- Note that the placeholder version number below will be replaced on render by a snippet of js that runs after config.js is loaded -->
+             This is an updated version, <span id="splash-version-number">v4</span>, maintained and hosted by the 
+             <a title="This link opens a new webpage."href="https://www.publicenvirodata.org/" target="_blank">Public Environmental Data Partners</a>, 
+             which includes updated demographic data from the 2020-2024 American Community Survey and some updated environmental indicators. 
+             See our most recent 
+             <a title="This link opens a new webpage." href="https://public-environmental-data-partners.github.io/EJAM/dev/news/index.html" target="_blank">Changelog</a> for details. 
+             Please 
+             <a title="This link opens a new webpage." href="https://ejscreen.fider.io/?statuses=planned,started,completed" target="_blank">help us prioritize our future feature and indicator improvements</a>.
            </p>
-           <p>Other helpful resources include:</p>
+           <p>
+             To view a &quot;frozen&quot; copy of EJScreen (v3.2022.3) that is a mirror of the indicator data as last published by the EPA in February 2025, 
+             please visit our 
+             <a id="splash-frozen-url" title="This link opens a new webpage." href="https://pedp-ejscreen-archive.azurewebsites.net/" target="_blank">archived copy</a>. 
+           </p>
+           <p>Helpful resources include:</p>
            <ul class="ul-spash">
              <li>
-               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://web.archive.org/web/20250121194015/https://ejscreen.epa.gov/mapper/help/ejscreen_help.pdf">EJScreen User Guide</a> for navigating the various features of the tool,
+               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://public-environmental-data-partners.github.io/EJAM/articles/ejscreen.html">EJScreen User Guide</a> for navigating the various features of the tool,
              </li>
              <li>
-               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://web.archive.org/web/20250123161322/https://www.epa.gov/ejscreen/ejscreen-map-descriptions">EJScreen Glossary</a> for better understanding the map layers and
-               indicators being displayed in the tool, and
+               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://public-environmental-data-partners.github.io/EJAM/articles/ejscreen-map-descriptions.html">EJScreen Glossary</a> for better understanding the map layers and indicators being displayed in the tool, and
              </li>
              <li>
-               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://web.archive.org/web/20250123162243/https://www.epa.gov/ejscreen/frequent-questions-about-ejscreen">Frequent Questions about EJScreen</a>
+               <a target="_blank" rel="external" title="This link opens a new webpage." href="https://public-environmental-data-partners.github.io/EJAM/articles/frequent-questions-about-ejscreen.html">EJScreen FAQ</a>
              </li>
            </ul>		 
            <!-- <p>Please note that the EJScreen downloadable data was edited and updated on August 9, 2024. If you downloaded the EJScreen 2.3 data prior to this date, it is advisable to switch to the newest data. </p> -->
@@ -476,11 +503,33 @@ a[title]:hover:after {
              </div> -->
  
      </div>
+
+     <!-- START banner code -->
+     <section id="versionBanner" class="pedp-alert pedp-alert--info" aria-label="Site version announcement">
+         <div class="pedp-alert__body">
+             <!-- USWDS "info" icon -->
+             <svg class="pedp-alert__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <!-- This draws the "i" icon -->
+                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+             </svg>
+             <div class="pedp-alert__content">
+                 <h2 class="pedp-alert__heading">New Release in January 2027 - Partially Updated Datasets</h2>
+                 <p class="pedp-alert__text">
+                     This new version of EJScreen (<span id="banner-version-number">v4.2024.1</span>) makes all updated demographic and some environmental data available. To view
+                     and use the version removed by the Environmental Protection Agency (EPA) in February 2025, visit our
+                     <a id="banner-frozen-url" href="https://pedp-ejscreen-archive.azurewebsites.net/" target="_blank" rel="noopener" title="This link opens a new webpage.">archive</a> (v3.2022.3).
+                 </p>
+             </div>
+         </div>
+     </section>
+     <!-- END banner code -->
+
+
      <div id="webmapSubTitle" style="display: none;padding:2px";>
-             <div style="padding-left: 5px"><b>This is an unofficial copy of EJScreen</b> hosted by the <a href='https://screening-tools.com' target='_blank'>
+             <div style="padding-left: 5px"><b>EJScreen</b> is hosted by the <a href='https://www.publicenvirodata.org/' target='_blank'>
                  Public Environmental Data Partners</a>.  Some links and text 
-                 may incorrectly suggest that this site is affiliated with the US Government.</em>
-             <p><i>Please note: Territory data (except Puerto Rico) is not available as comparable to the US. It is only comparable to the territory itself by using the 'Compare to State' functionality. Likewise, some of the indicators may not be available for territories.</i>
+                 may incorrectly suggest that this content is published by the US Government. It is not.</em>
+             <br><i>Please note: Territory data (except Puerto Rico) is not available as comparable to the US. It is only comparable to the territory itself by using the 'Compare to State' functionality. Likewise, some of the indicators may not be available for territories.</i>
             </div>
             
          </div>  
@@ -523,9 +572,8 @@ a[title]:hover:after {
          <div id="scalediv1" class="scalebar"></div>
         <div id ="data">
             <a href="https://www.publicenvirodata.org/donate" target="_blank" class="feedback-button">  Donate  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a>
-            <a href="https://forms.gle/gvvgCA4PkLShXNXD8" target="_blank" class="feedback-button">  Help improve the tool  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a>
-        </div>
-         <div id="legendPan1"
+            <a href="https://forms.gle/gvvgCA4PkLShXNXD8" target="_blank" class="feedback-button">  Help improve the tool  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </div>
+            <div id="legendPan1"
              style="width: 285px;background-color: white; position:absolute; top:53px; left: 0px; display:block; z-index:100; margin: 0 0 0 0;">
              <table>
                  <tr>

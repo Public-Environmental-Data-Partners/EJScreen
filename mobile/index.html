@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
     <meta name="description" content="EJScreen Mobile">
-    <!-- <link rel="icon" href="https://www.esri.com/favicon.ico"> -->
+    <link rel="SHORTCUT ICON" href="/images/ej.ico" />
     <title>EJScreen Mobile</title>
 
     <!-- Calcite Maps Bootstrap -->
@@ -85,6 +85,16 @@
             z-index: 20;
             width: 40px;
             height: 24px;
+        }
+
+        /* Zoom button positioned manually.
+           esri containers don't seem to have ids only classes */
+        .esri-ui .esri-zoom {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            pointer-events: auto;
         }
 
         /* @media screen and (min-width: 769px) {
@@ -193,6 +203,98 @@
             margin-top: 1px; /* Slight alignment tweak */
         }
 
+        /* Mobile Banner Styles */
+        .pedp-alert-mobile {
+            position: relative;
+            z-index: 5;
+            background: #E7F6F8;
+            border-left: 4px solid #5DC0D1;
+            color: #1B1B1B;
+            font-family: "Public Sans", "Source Sans Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 0;
+            max-height: 150px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .pedp-alert-mobile.collapsed {
+            max-height: 48px;
+            padding: 0;
+        }
+
+        .pedp-alert-mobile.expanded {
+            max-height: 150px;
+            padding: 6px;
+        }
+
+        .pedp-alert-mobile__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 4px 6px;
+            user-select: none;
+            min-height: 48px;
+            background: #E7F6F8;
+        }
+
+        .pedp-alert-mobile.collapsed .pedp-alert-mobile__content {
+            display: none;
+        }
+
+        .pedp-alert-mobile__toggle-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .pedp-alert-mobile__toggle-icon svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .pedp-alert-mobile.collapsed .pedp-alert-mobile__toggle-icon svg {
+            transform: rotate(-90deg);
+        }
+
+        .pedp-alert-mobile.expanded .pedp-alert-mobile__toggle-icon svg {
+            transform: rotate(0deg);
+        }
+
+        .pedp-alert-mobile__content {
+            padding: 4px 6px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .pedp-alert-mobile__content h3 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pedp-alert-mobile__content p {
+            margin: 0 0 4px 0;
+            font-size: 13px;
+        }
+
+        .pedp-alert-mobile__content a {
+            color: #0071BC;
+            text-decoration: underline;
+        }
+
+        .pedp-alert-mobile__content a:hover,
+        .pedp-alert-mobile__content a:focus {
+            color: #004A99;
+            text-decoration: none;
+        }
+
     </style>
     <!-- Google Tag Manager -->
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-L8ZB" height="0" width="0"
@@ -234,9 +336,10 @@
                             class="glyphicon glyphicon-th-large"></span> Basemaps</a></li>
                 <li><a href="javascript: void(0);" data-toggle="modal" data-target="#myModal"><span
                             class="glyphicon glyphicon-info-sign"></span> About EJScreen</a></li>
-                <li><a href="https://forms.gle/THDYe5R4Aeh5iV6X7" target="_blank" class="feedback-button">  Share data feedback  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a>                        </li>
-                <li><a href="https://forms.gle/gvvgCA4PkLShXNXD8" target="_blank" class="feedback-button">  Help improve the tool  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </div>
-                        </li>
+                <li><a href="https://forms.gle/THDYe5R4Aeh5iV6X7" target="_blank" class="feedback-button">  Share data feedback  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </li>
+                <li><a href="https://forms.gle/gvvgCA4PkLShXNXD8" target="_blank" class="feedback-button">  Help improve the tool  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </li>
+                <li><a href="https://www.publicenvirodata.org/donate" target="_blank" class="feedback-button">  Donate  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </li>
+                <li><a href="https://ejscreen.fider.io/?statuses=planned,started,completed" target="_blank" class="feedback-button">  Roadmap  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>    <polyline points="15 3 21 3 21 9"></polyline>    <line x1="10" y1="14" x2="21" y2="3"></line>  </svg></a> </li>
                             </ul>
         </div>
         <!-- Title -->
@@ -263,10 +366,33 @@
         <div id="tabContainer" class="tab-content">
             <div id="2dTab" class="tab-pane fade in active" role="tabpanel">
                 <div id="mapViewDiv">
-                    <div id="epalogo">
-                        <h5>EJScreen (unofficial copy)</h5>
+<                    <div id="epalogo">
+                        <p><strong>EJScreen <span id="banner-mobile-title-version">v4.2024.1</span></strong></p>
+                        <!-- Banner Announcement-->
+                        <section id="versionBannerMobile" class="pedp-alert-mobile expanded" aria-label="Site version announcement">
+                            <div class="pedp-alert-mobile__header" onclick="toggleMobileBanner()">
+                                <div style="display: flex; align-items: center; flex: 1;">
+                                    <div class="pedp-alert-mobile__toggle-icon">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong>EJScreen Data Notice</strong> — <br>New Release in January 2027
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pedp-alert-mobile__content">
+                                <p>
+                                    This version (<span id="banner-version-mobile">v4.2024.1</span>) includes updated demographic and some environmental data. 
+                                    To view the previous version removed by EPA in February 2025, visit the 
+                                    <a id="banner-frozen-url-mobile" href="https://pedp-ejscreen-archive.azurewebsites.net/" target="_blank" rel="noopener">archive (v3.2022.3)</a>.
+                                </p>
+                            </div>
+                        </section>
+
                     </div>
-                    <div id="layerswitch" title="toggle layer on/off" style="display: none;">
+>                    <div id="layerswitch" title="toggle layer on/off" style="display: none;">
                         <label class="switch">
                             <input type="checkbox" id="myonoffswitch" checked>
                             <span class="slider round"></span>
@@ -452,8 +578,8 @@
                             aria-hidden="true"></span> About EJScreen </h4>
                 </div>
                 <div class="modal-body">
-                    <p><b>This is an unofficial copy of EJScreen</b>, hosted by the <a href="https://screening-tools.com/" target="_blank">
-                        Public Environmental Data Partners</a>. Some links and text may incorrectly suggest that this site is affiliated with the US Government.
+                    <p><b>EJScreen</b> is hosted by the <a href="https://www.publicenvirodata.org/" target="_blank">
+                        Public Environmental Data Partners</a>. Some links and text may incorrectly suggest that this content is published by the US Government. It is not.
                     </p>
                     <p> EJScreen is a screening tool for pre-decisional use only. It can help identify areas
                     that may warrant additional consideration, analysis, or outreach. It does not provide a basis for
@@ -493,6 +619,32 @@
     <script type="text/javascript" src="../javascript/config.js"></script>
     <script type="text/javascript" src="../javascript/tagmanager.js"></script>
     <script>
+        // Initialize mobile banner with version and frozen URL from config.js
+        document.addEventListener('DOMContentLoaded', function() {
+            var bannerVersionMobile = document.getElementById('banner-version-mobile');
+            if (bannerVersionMobile && typeof versionNumber !== 'undefined') {
+                bannerVersionMobile.textContent = 'v' + versionNumber;
+            }
+            
+            var bannerVersionTitle = document.getElementById('banner-mobile-title-version');
+            if (bannerVersionTitle && typeof versionNumber !== 'undefined') {
+                bannerVersionTitle.textContent = 'v' + versionNumber;
+            }
+            var bannerFrozenUrlMobile = document.getElementById('banner-frozen-url-mobile');
+            if (bannerFrozenUrlMobile && typeof frozenUrl !== 'undefined') {
+                bannerFrozenUrlMobile.href = frozenUrl;
+            }
+        });
+
+        // Toggle mobile banner collapse/expand
+        function toggleMobileBanner() {
+            var banner = document.getElementById('versionBannerMobile');
+            if (banner) {
+                banner.classList.toggle('collapsed');
+                banner.classList.toggle('expanded');
+            }
+        }
+
         var app;
         //var ejIdentifyJSON = {};
         //start id obj - var is in config with empty obj, idfldname is used to show values in popup
@@ -1485,6 +1637,7 @@ var identifyJSON = {
             "dojo/dom-class",
             "mapdijit/MapEJIndexMoile_v4",
             "mapdijit/reportPanel_v4",
+            "mapdijit/fieldAliasHelper",
             // Calcite-maps
             "mapdijit/calcitemaps-v0.5",
             "mapdijit/calcitemaps-arcgis-support-v0.5",
@@ -1518,6 +1671,7 @@ var identifyJSON = {
             domClass,
             MapEJIndexMoile_v4,
             reportPanel,
+            fieldAliasHelper,
             CalciteMaps,
             CalciteMapsArcGIS
         ) {
@@ -1599,7 +1753,9 @@ var identifyJSON = {
                     padding: app.uiPadding
                 }
             });
-            app.mapView.ui.move("zoom", "top-right");
+            // 2026 Dec: moving zoom to middle of page to allow for banner heading
+            // 
+            app.mapView.ui.move("zoom", "manual");
 
             // 3D View
             app.sceneView = new SceneView({
@@ -1665,13 +1821,10 @@ var identifyJSON = {
 
             });
 
-            // Legend
-            var legendWidget = new Legend({
-                container: "legendDiv",
-                view: app.activeView
-            });
+            // Field aliases are now injected inline in the layer change listener
+            // (see above where EJ layers are detected)
 
-            // LayerList
+            // LayerList (create early, before we know about all layers)
             var layerWidget = new LayerList({
                 container: "layersDiv",
                 view: app.activeView
@@ -1711,6 +1864,50 @@ var identifyJSON = {
                 id: 'ejmapwg'
             }, 'ejdiv');
             ejwidget.startup();
+            
+            // Listen for layers being added to the map
+            console.log("[INIT] Layer listener set up");
+            var legendWidget; // Declare here so we can create it later
+            var layerChangeListener = app.map.layers.on("change", function(event) {
+                // console.log("Map layers changed! added:", event.added?.length, "removed:", event.removed?.length);
+                if (event.added && event.added.length > 0) {
+                    // Check if we have data layers (map-image or feature layers)
+                    var hasDataLayers = app.map.layers.some(function(layer) {
+                        // console.log("  Checking layer type:", layer.type, "id:", layer.id);
+                        return layer.type === "map-image" || layer.type === "feature";
+                    });
+                    // console.log("  hasDataLayers:", hasDataLayers, "legendWidget defined:", !!legendWidget);
+                    
+                    if (hasDataLayers && !legendWidget) {
+                        console.log("[LEGEND] Data layer detected, initializing legend and field aliases");
+                        
+                        // Inject field aliases into all layers
+                        if (app.map && app.map.layers) {
+                            app.map.layers.forEach(function(layer) {
+                                if (layer.type === "map-image" && layer.sublayers) {
+                                    // console.log("  Injecting aliases for MapImageLayer:", layer.id);
+                                    layer.sublayers.forEach(function(sublayer) {
+                                        fieldAliasHelper.injectFieldAliases(sublayer, dynamicJSON);
+                                    });
+                                } else if (layer.type === "feature") {
+                                    // console.log("  Waiting for FeatureLayer to load:", layer.id);
+                                    // Wait for the layer to load before injecting aliases
+                                    layer.load().then(function() {
+                                        // console.log("  FeatureLayer loaded, injecting aliases for:", layer.id);
+                                        fieldAliasHelper.injectFieldAliases(layer, dynamicJSON);
+                                    });
+                                }
+                            });
+                        }
+                        
+                        // Create the Legend widget
+                        legendWidget = new Legend({
+                            container: "legendDiv",
+                            view: app.activeView
+                        });
+                    }
+                }
+            });
             // Views
             function syncViews(fromView, toView) {
                 var viewPt = fromView.viewpoint.clone();
@@ -1914,6 +2111,11 @@ var identifyJSON = {
                         var qurl = lyr.url + "/" + j;
                         var renderfield = lyr.renderField;
                         var ltype = lyr.layerType;
+
+                        // TODO: As of v4.2024.0, this outfields list is not longer
+                        // used, as far as I can tell, in favor of a simple "*" in the query.
+                        // The code that builds this list should go away, just not 
+                        // right now before release.  eag 2026 Nov
                         var outfields = [];
 
                         for (var afld in dynamicJSON[ltype].headerfields) {
@@ -2012,8 +2214,24 @@ var identifyJSON = {
 
                         query.returnGeometry = true;
                         query.geometry = evt.mapPoint;
-                        query.outFields = outfields;
+                        // 2026 Nov eag: mobile app used to send a huge list of specific field names
+                        // to the server. Main app only ask for "all" via a "*" parameter.
+                        // We're going to try the all approach now.
+                        // query.outFields = outfields;  // TODO: see if this means there's code to remove above
+                        query.outFields = ["*"];
+                        
+                        // DEBUG: Log outFields and URL for investigation
+                        console.log("[MOBILE_QUERY] Layer Type:", ltype);
+                        console.log("[MOBILE_QUERY] Query URL:", qurl);
+                        // Note this count is not for the query.outFields but rather for the 
+                        // elaborately constructed list-of-all fields above which are not used any more.
+                        console.log("[MOBILE_QUERY] outFields count:", outfields.length);
+                        //console.log("[MOBILE_QUERY] outFields:", outfields.join(","));
+                        //console.log("[MOBILE_QUERY] dynamicJSON[" + ltype + "] keys:", Object.keys(dynamicJSON[ltype] || {}));
                         var pctlevel = lyr.pctlevel;
+                        // TODO: this code is showing way too many fields in the constructed table
+                        // Take a look t the code in IDinfoWindow.js, around and below line 147
+                        // for how the main app filters results to jsut the 3 values it displays.
                         queryTask.execute(query).then(function (response) {
                             var results = response;
                             var fetcount = results.features.length;
@@ -2212,6 +2430,16 @@ var identifyJSON = {
                            var qpanel = dojo.query("#panelQuery");
                            if (!(domClass.contains(qpanel[0], "in"))) showpanel("#panelQuery");
                             app.activeView.graphics.removeAll();
+                        }).catch(function (error) {
+                            console.error("[MOBILE_QUERY_ERROR] Query failed for layer type:", ltype);
+                            console.error("[MOBILE_QUERY_ERROR] Error details:", error);
+                            if (error.message) {
+                                console.error("[MOBILE_QUERY_ERROR] Error message:", error.message);
+                            }
+                            if (error.details) {
+                                console.error("[MOBILE_QUERY_ERROR] Error details object:", error.details);
+                            }
+                            console.error("[MOBILE_QUERY_ERROR] Full error object:", JSON.stringify(error, null, 2));
                         })
                         /*  queryTask.execute(query).then(function (results) {
                   
