@@ -2,7 +2,7 @@
 /********************************************************************************************************
  
  Name:        EJScreenTool
- Purpose:     This files defines the version of EJScreen, initializes the global variables used throughout
+ Purpose:     This file defines the version of EJScreen, initializes the global variables used throughout
               the application such as Urls and the JSON objects used for the graphic user interface. 
  
  Current Maintainers: Public Environmental Data Partners
@@ -22,7 +22,6 @@
 var versionText = "Version 4.2024.1"; //version text label for title etc.
 var versionNumber = "4.2024.1"; //numeric version used in code
 var versionDetailed = "4.2024.1.01"; //detailed version number for dev records, not exposed in app
-
 
 //fire google tag manager
 var enableGoogleTagManager = true;
